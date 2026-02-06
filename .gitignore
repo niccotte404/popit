@@ -1,0 +1,41 @@
+popit/target/
+popit/logs/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+popit/.idea/modules.xml
+popit/.idea/jarRepositories.xml
+popit/.idea/compiler.xml
+popit/.idea/libraries/
+popit/*.iws
+popit/*.iml
+popit/*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/popit/nbproject/private/
+/popit/nbbuild/
+/popit/dist/
+/popit/nbdist/
+/popit/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+popit/popit_game.db

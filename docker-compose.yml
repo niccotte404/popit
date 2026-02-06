@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  popit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: popit-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - popit-data:/app/data
+      - popit-logs:/app/logs
+    environment:
+      - JAVA_OPTS=-Xmx256m -Xms128m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  popit-data:
+  popit-logs:

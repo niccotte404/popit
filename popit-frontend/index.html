@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pop It</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div class="bg-grid"></div>
+        <div class="scanlines"></div>
+        
+        <div id="hud">
+            <div class="hud-item">
+                <span class="hud-label">SCORE</span>
+                <span id="score" class="hud-value">0</span>
+            </div>
+            <div class="hud-item lives-container">
+                <span class="hud-label">LIVES</span>
+                <div id="lives" class="lives"></div>
+            </div>
+            <div id="buffs" class="buffs-container"></div>
+        </div>
+        
+        <canvas id="game-canvas"></canvas>
+        
+        <div id="menu-overlay" class="overlay active">
+            <div class="menu-content">
+                <h1 class="game-title">
+                    <span class="title-bubble">POP</span>
+                    <span class="title-pop">IT</span>
+                </h1>
+                <div class="input-group">
+                    <label for="nickname">ENTER YOUR NAME</label>
+                    <input type="text" id="nickname" maxlength="15" placeholder="PLAYER" autocomplete="off">
+                </div>
+                <button id="start-btn" class="btn btn-primary">
+                    <span class="btn-text">START GAME</span>
+                    <span class="btn-glow"></span>
+                </button>
+                <button id="leaderboard-btn" class="btn btn-secondary">
+                    <span class="btn-text">LEADERBOARD</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="gameover-overlay" class="overlay">
+            <div class="menu-content gameover-content">
+                <h2 class="gameover-title">GAME OVER</h2>
+                <div class="stats-container">
+                    <div class="stat">
+                        <span class="stat-label">FINAL SCORE</span>
+                        <span id="final-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">RANK</span>
+                        <span id="rank" class="stat-value">#1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">PERSONAL BEST</span>
+                        <span id="best-score" class="stat-value">0</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="btn btn-primary">
+                    <span class="btn-text">PLAY AGAIN</span>
+                    <span class="btn-glow"></span>
+                </button>
+                <button id="menu-btn" class="btn btn-secondary">
+                    <span class="btn-text">MAIN MENU</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="leaderboard-overlay" class="overlay">
+            <div class="menu-content leaderboard-content">
+                <h2 class="leaderboard-title">TOP PLAYERS</h2>
+                <div id="leaderboard-list" class="leaderboard-list">
+                </div>
+                <button id="back-btn" class="btn btn-secondary">
+                    <span class="btn-text">BACK</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <span>CONNECTING...</span>
+        </div>
+    </div>
+    
+    <script src="popit.js"></script>
+</body>
+</html>
